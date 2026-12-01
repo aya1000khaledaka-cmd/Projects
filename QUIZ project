@@ -3,7 +3,6 @@
 #include <cctype>
 using namespace std;
 
-// دالة تطبع السؤال مع اختياراته وتأخذ إجابة المستخدم
 char askQuestion(string question, string optA, string optB, string optC) {
     char ans;
     cout << "\n" << question << "\n";
@@ -12,7 +11,7 @@ char askQuestion(string question, string optA, string optB, string optC) {
     cout << "C) " << optC << "\n";
     cout << "Your answer (A/B/C): ";
     cin >> ans;
-    return toupper(ans); // يحول الحرف لكبير عشان يقبل a أو A
+    return toupper(ans);  
 }
 
 int main() {
