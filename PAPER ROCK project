@@ -1,0 +1,49 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+void showMenu() {
+    cout << "\n1. Rock\n2. Paper\n3. Scissors\n4. Exit\n";
+    cout << "Enter your choice: ";
+}
+
+void checkWinner(int player, int computer) {
+    if (player == computer) {
+        cout << "Tie!\n";
+    }
+    else if ((player == 1 && computer == 3) ||
+             (player == 2 && computer == 1) ||
+             (player == 3 && computer == 2)) {
+        cout << "YOU WIN!\n";
+    }
+    else {
+        cout << "COMPUTER WINS!\n";
+    }
+}
+
+int main() {
+    srand(time(0));
+    int choice;
+
+    while (true) {
+        showMenu();
+        cin >> choice;
+
+        if (choice == 4) {
+            cout << "GOODBYE!\n";
+            break;
+        }
+
+        if (choice < 1 || choice > 4) {
+            cout << "INVALID CHOICE!\n";
+            continue;
+        }
+
+        int computer = rand() % 3 + 1;
+        cout << "Computer chose: " << computer << "\n";
+        checkWinner(choice, computer);
+    }
+
+    return 0;
+}
